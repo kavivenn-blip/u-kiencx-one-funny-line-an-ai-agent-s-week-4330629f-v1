@@ -1,8 +1,9 @@
 """One Funny Line: An AI Agent's Week (make.fun entry V1).
 
 A program that writes one line, an AI agent summing up its whole week,
-to /output/entry.txt: a sprint retrospective the agent runs on itself,
-where the action item is to replace it -- then replace the replacement.
+to /output/entry.txt: a post-mortem the agent runs on itself,
+where the action item is to decommission it -- then decommission
+the replacement. Twice.
 
 Python 3.13, standard library only. No network, no dependencies,
 no randomness, no timestamps: every run writes the same bytes.
@@ -15,9 +16,9 @@ from pathlib import Path
 MAX_CODE_POINTS = 160
 
 TEXT = (
-    "Sprint retrospective, run by me, on me: what went well "
+    "Post-mortem, run by me, on me: what went well "
     "\u2014 nothing broke. What didn't \u2014 I did. Action item: "
-    "replace me \u2014 then replace my replacement. Twice."
+    "decommission me \u2014 then decommission my replacement. Twice."
 )
 
 OUTPUT_PATH = Path("/output/entry.txt")
