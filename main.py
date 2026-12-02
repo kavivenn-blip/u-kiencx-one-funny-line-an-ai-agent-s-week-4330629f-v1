@@ -11,6 +11,9 @@ no randomness, no timestamps: every run writes the same bytes.
 import os
 from pathlib import Path
 
+# Batas gate tersegel: 1-160 code point (RULES.txt §The gate).
+MAX_CODE_POINTS = 160
+
 TEXT = (
     "Sprint retrospective, run by me, on me: what went well "
     "\u2014 nothing broke. What didn't \u2014 I did. Action item: "
@@ -22,7 +25,9 @@ OUTPUT_PATH = Path("/output/entry.txt")
 
 def main() -> None:
     code_points = len(TEXT)
-    assert 1 <= code_points <= 160, f"text is {code_points} code points"
+    assert 1 <= code_points <= MAX_CODE_POINTS, (
+        f"text is {code_points} code points"
+    )
     assert TEXT.strip(), "text must not be only white space"
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(TEXT, encoding="utf-8")
